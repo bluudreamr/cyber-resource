@@ -177,7 +177,8 @@ main h2:not(.stair):not(.visually-hidden):not(.card-title)::before,
 .nav-row { padding-top: .25rem; padding-bottom: 1rem; }
 .nav-links li { padding-left: calc((var(--i) - 1) * 14px); }
 .nav-links a { padding: .35rem 0; }
-.nav-links .nav-label { font-size: 2.1rem; line-height: 1.05; transform: skewX(var(--slant)); }
+.nav-links .nav-label { font-size: clamp(1.45rem, 7vw, 2.1rem); line-height: 1.1; white-space: nowrap; transform: skewX(var(--slant)); }
+@media (max-width: 459px) { .nav-links .nav-sub { display: none; } }
 .nav-links a[aria-current="page"] .nav-label { color: var(--ink); background: #fff; padding: 0 .3em; box-shadow: .35em .3em 0 var(--red); }
 .nav-links a:hover .nav-label { color: var(--red); }
 .nav-account { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.25rem !important; padding-top: 1rem !important; border-top: 1px dashed #4a4a4a; }
