@@ -1,0 +1,12 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Every push to the main branch on GitHub redeploys the site automatically.
+services:
+  - type: web
+    name: cyber-resource
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /
+    # Database settings are added later in the Render dashboard
+    # (Environment tab): DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASS.

@@ -1,0 +1,2 @@
+# Helper files are included by pages, never opened directly.
+Require all denied
