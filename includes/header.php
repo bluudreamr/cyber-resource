@@ -1,7 +1,7 @@
 <?php
 /**
- * Shared page header: <head>, site header, primary navigation, search bar,
- * page title and breadcrumb trail.
+ * Shared page header: <head>, background track canvas, site header,
+ * primary navigation, search bar, page title and breadcrumb trail.
  *
  * Set these before including:
  *   $pageTitle   string  e.g. 'Resource Library'
@@ -14,13 +14,19 @@ $pageKey     = $pageKey ?? '';
 $pageIntro   = $pageIntro ?? '';
 $pageScripts = $pageScripts ?? [];
 
+// key => [label, file, short mono sub-label]
 $navItems = [
-    'home'       => ['Home', 'index.php'],
-    'resources'  => ['Resource Library', 'resources.php'],
-    'checklists' => ['Prevention Checklists', 'checklists.php'],
-    'quiz'       => ['Quizzes', 'quiz.php'],
-    'about'      => ['About / Contact', 'about.php'],
+    'home'       => ['Home', 'index.php', 'Start'],
+    'resources'  => ['Resource Library', 'resources.php', 'Learn'],
+    'checklists' => ['Prevention Checklists', 'checklists.php', 'Act'],
+    'quiz'       => ['Quizzes', 'quiz.php', 'Test'],
+    'about'      => ['About / Contact', 'about.php', 'Team'],
 ];
+
+// Section number shown in the title bar (matches the nav numbering).
+$sectionCodes = ['home' => '01', 'resources' => '02', 'checklists' => '03', 'quiz' => '04', 'about' => '05', 'dashboard' => '06', 'login' => '07', 'register' => '07'];
+$sectionCode  = $sectionCodes[$pageKey] ?? '00';
+
 $searchValue = isset($_GET['q']) && is_string($_GET['q']) ? $_GET['q'] : '';
 ?>
 <!DOCTYPE html>
@@ -30,16 +36,22 @@ $searchValue = isset($_GET['q']) && is_string($_GET['q']) ? $_GET['q'] : '';
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($pageTitle === SITE_NAME ? SITE_NAME : $pageTitle . ' | ' . SITE_NAME) ?></title>
   <meta name="description" content="<?= e(SITE_TAGLINE) ?>">
+  <meta name="theme-color" content="#111111">
   <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&display=swap">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>document.documentElement.classList.add('js');</script>
+  <script src="assets/js/chamber.js" defer></script>
   <script src="assets/js/api.js" defer></script>
   <script src="assets/js/main.js" defer></script>
   <?php foreach ($pageScripts as $script): ?>
   <script src="assets/js/<?= e($script) ?>" defer></script>
   <?php endforeach; ?>
 </head>
-<body>
+<body class="page-<?= e($pageKey) ?>">
+<canvas class="chamber" aria-hidden="true"></canvas>
 <a class="skip-link" href="#main">Skip to main content</a>
 
 <header class="site-header">
@@ -61,8 +73,14 @@ $searchValue = isset($_GET['q']) && is_string($_GET['q']) ? $_GET['q'] : '';
   <nav id="primary-nav" class="primary-nav" aria-label="Primary">
     <div class="container nav-row">
       <ul class="nav-links">
-        <?php foreach ($navItems as $key => [$label, $href]): ?>
-        <li><a href="<?= e($href) ?>"<?= $key === $pageKey ? ' aria-current="page"' : '' ?>><?= e($label) ?></a></li>
+        <?php $n = 0; foreach ($navItems as $key => [$label, $href, $sub]): $n++; ?>
+        <li style="--i: <?= $n ?>">
+          <a href="<?= e($href) ?>"<?= $key === $pageKey ? ' aria-current="page"' : '' ?>>
+            <span class="nav-num" aria-hidden="true"><?= sprintf('%02d', $n) ?></span>
+            <span class="nav-label"><?= e($label) ?></span>
+            <span class="nav-sub" aria-hidden="true"><?= e($sub) ?></span>
+          </a>
+        </li>
         <?php endforeach; ?>
       </ul>
       <ul class="nav-account">
@@ -71,7 +89,7 @@ $searchValue = isset($_GET['q']) && is_string($_GET['q']) ? $_GET['q'] : '';
           <li><a href="logout.php">Log out</a></li>
         <?php else: ?>
           <li><a href="dashboard.php"<?= $pageKey === 'dashboard' ? ' aria-current="page"' : '' ?>>My Saved</a></li>
-          <li><a class="btn btn-small" href="login.php"<?= in_array($pageKey, ['login', 'register'], true) ? ' aria-current="page"' : '' ?>>Log in</a></li>
+          <li><a class="btn btn-small btn-login" href="login.php"<?= in_array($pageKey, ['login', 'register'], true) ? ' aria-current="page"' : '' ?>>Log in</a></li>
         <?php endif; ?>
       </ul>
     </div>
@@ -80,7 +98,12 @@ $searchValue = isset($_GET['q']) && is_string($_GET['q']) ? $_GET['q'] : '';
 
 <div class="page-context">
   <div class="container context-row">
-    <div>
+    <div class="context-main">
+      <p class="readout" aria-hidden="true">
+        <span>CR//<?= e($sectionCode) ?></span>
+        <span><?= e(strtoupper($pageKey === 'home' ? 'Overview' : $pageTitle)) ?></span>
+        <span><?= e(date('Y.m.d')) ?></span>
+      </p>
       <?php if ($pageKey !== 'home'): ?>
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
@@ -89,7 +112,10 @@ $searchValue = isset($_GET['q']) && is_string($_GET['q']) ? $_GET['q'] : '';
         </ol>
       </nav>
       <?php endif; ?>
-      <h1 class="page-title"><?= e($pageKey === 'home' ? 'Stay safe online, one step at a time' : $pageTitle) ?></h1>
+      <h1 class="page-title">
+        <span class="title-code" aria-hidden="true"><?= e($sectionCode) ?></span>
+        <span class="title-text"><?= e($pageKey === 'home' ? 'Stay safe online, one step at a time' : $pageTitle) ?></span>
+      </h1>
       <?php if ($pageIntro !== ''): ?><p class="page-intro"><?= e($pageIntro) ?></p><?php endif; ?>
     </div>
     <form class="site-search" action="resources.php" method="get" role="search">

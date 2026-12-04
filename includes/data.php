@@ -12,12 +12,12 @@ declare(strict_types=1);
 function get_topics(): array
 {
     return [
-        ['slug' => 'phishing',           'name' => 'Phishing',            'icon' => '🎣', 'summary' => 'Fake emails, texts and sites that try to steal passwords or money.'],
-        ['slug' => 'ransomware',         'name' => 'Ransomware',          'icon' => '🔒', 'summary' => 'Malware that locks your files and demands payment to unlock them.'],
-        ['slug' => 'malware',            'name' => 'Malware',             'icon' => '🐛', 'summary' => 'Viruses, spyware and other software built to harm your device.'],
-        ['slug' => 'social-engineering', 'name' => 'Social Engineering',  'icon' => '🎭', 'summary' => 'Tricks that manipulate people instead of hacking computers.'],
-        ['slug' => 'data-privacy',       'name' => 'Data Privacy',        'icon' => '🛡️', 'summary' => 'Controlling what personal information you share and who sees it.'],
-        ['slug' => 'passwords',          'name' => 'Passwords & Accounts', 'icon' => '🔑', 'summary' => 'Strong passwords, password managers and multifactor authentication.'],
+        ['slug' => 'phishing',           'name' => 'Phishing',            'code' => '01', 'summary' => 'Fake emails, texts and sites that try to steal passwords or money.'],
+        ['slug' => 'ransomware',         'name' => 'Ransomware',          'code' => '02', 'summary' => 'Malware that locks your files and demands payment to unlock them.'],
+        ['slug' => 'malware',            'name' => 'Malware',             'code' => '03', 'summary' => 'Viruses, spyware and other software built to harm your device.'],
+        ['slug' => 'social-engineering', 'name' => 'Social Engineering',  'code' => '04', 'summary' => 'Tricks that manipulate people instead of hacking computers.'],
+        ['slug' => 'data-privacy',       'name' => 'Data Privacy',        'code' => '05', 'summary' => 'Controlling what personal information you share and who sees it.'],
+        ['slug' => 'passwords',          'name' => 'Passwords & Accounts', 'code' => '06', 'summary' => 'Strong passwords, password managers and multifactor authentication.'],
     ];
 }
 

@@ -9,18 +9,31 @@
   var nav = document.getElementById('primary-nav');
   if (toggle && nav) {
     document.documentElement.classList.add('js');
+
+    var setOpen = function (open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.querySelector('.nav-toggle-label').textContent = open ? 'Close' : 'Menu';
+      nav.classList.toggle('is-open', open);
+      document.documentElement.classList.toggle('nav-open', open); // stop page scrolling behind the menu
+      if (open) {
+        var first = nav.querySelector('a');
+        if (first) first.focus({ preventScroll: true });
+      }
+    };
+
     toggle.addEventListener('click', function () {
-      var open = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!open));
-      nav.classList.toggle('is-open', !open);
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
     });
     // Close the menu with Escape and return focus to the button.
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && nav.classList.contains('is-open')) {
-        toggle.setAttribute('aria-expanded', 'false');
-        nav.classList.remove('is-open');
+        setOpen(false);
         toggle.focus();
       }
+    });
+    // If the window grows to desktop width, the full-screen menu no longer applies.
+    window.matchMedia('(min-width: 960px)').addEventListener('change', function (mq) {
+      if (mq.matches) setOpen(false);
     });
   }
 

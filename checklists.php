@@ -25,7 +25,7 @@ require __DIR__ . '/includes/header.php';
 
 <nav class="jump-links" aria-label="Jump to a checklist">
   <?php foreach ($checklists as $list): $topic = topic_by_slug($list['topic']); ?>
-  <a href="#checklist-<?= e($list['id']) ?>"><?= e($topic['icon'] . ' ' . $topic['name']) ?></a>
+  <a href="#checklist-<?= e($list['id']) ?>"><span class="tag-code"><?= e($topic['code']) ?></span><?= e($topic['name']) ?></a>
   <?php endforeach; ?>
 </nav>
 
@@ -33,7 +33,7 @@ require __DIR__ . '/includes/header.php';
   <?php foreach ($checklists as $list): $topic = topic_by_slug($list['topic']); $headingId = 'checklist-' . $list['id']; ?>
   <section class="card checklist" id="<?= e($headingId) ?>" data-checklist="<?= e($list['id']) ?>" aria-labelledby="<?= e($headingId) ?>-title">
     <div class="card-top">
-      <span class="tag"><?= e($topic['icon'] . ' ' . $topic['name']) ?></span>
+      <span class="tag"><span class="tag-code"><?= e($topic['code']) ?></span><?= e($topic['name']) ?></span>
       <span class="checklist-count" data-count>0/<?= count($list['items']) ?></span>
     </div>
     <h2 class="card-title" id="<?= e($headingId) ?>-title"><?= e($list['title']) ?></h2>

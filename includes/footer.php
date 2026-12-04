@@ -23,6 +23,10 @@
       </ul>
     </section>
   </div>
+  <div class="container footer-strip" aria-hidden="true">
+    <span class="barcode"></span>
+    <span class="mono">CYBER RESOURCE / GROUP 5 / LEARN · ACT · TEST</span>
+  </div>
   <p class="container footer-note">&copy; <span data-year>2026</span> <?= e(SITE_NAME) ?> · Group 5 class project. Educational content only, not professional security advice.</p>
 </footer>
 </body>

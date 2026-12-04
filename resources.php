@@ -63,7 +63,7 @@ require __DIR__ . '/includes/header.php';
       data-search="<?= e(mb_strtolower($r['title'] . ' ' . $r['summary'] . ' ' . $r['body'] . ' ' . $r['keywords'])) ?>"
       <?= resource_matches($r, $query, $activeTopic) ? '' : 'hidden' ?>>
     <div class="card-top">
-      <span class="tag"><?= e($topic['icon'] . ' ' . $topic['name']) ?></span>
+      <span class="tag"><span class="tag-code"><?= e($topic['code']) ?></span><?= e($topic['name']) ?></span>
       <button class="bookmark-btn" type="button" data-bookmark="<?= (int) $r['id'] ?>" aria-pressed="false">
         <span aria-hidden="true">☆</span><span class="visually-hidden">Save “<?= e($r['title']) ?>”</span>
       </button>

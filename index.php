@@ -10,8 +10,12 @@ $topics = get_topics();
 ?>
 
 <section class="hero" aria-labelledby="hero-heading">
-  <div>
-    <h2 id="hero-heading">Learn it. Do it. Prove it.</h2>
+  <div class="hero-copy">
+    <h2 id="hero-heading" class="stair">
+      <span>Learn it.</span>
+      <span>Do it.</span>
+      <span class="accent">Prove it.</span>
+    </h2>
     <p>Cyber Resource breaks online safety into three steps: read a quick explainer in the
        <strong>Resource Library</strong>, act on it with a <strong>Prevention Checklist</strong>,
        then check your knowledge with a <strong>Quiz</strong>.</p>
@@ -20,12 +24,30 @@ $topics = get_topics();
       <a class="btn btn-ghost" href="quiz.php">Take a quiz</a>
     </div>
   </div>
-  <ol class="steps" aria-label="How the site works">
-    <li><span class="step-num" aria-hidden="true">1</span><a href="resources.php">Learn about a threat</a></li>
-    <li><span class="step-num" aria-hidden="true">2</span><a href="checklists.php">Complete a checklist</a></li>
-    <li><span class="step-num" aria-hidden="true">3</span><a href="quiz.php">Test yourself</a></li>
-  </ol>
+
+  <div class="hero-ring" aria-hidden="true">
+    <svg viewBox="0 0 400 400" role="presentation">
+      <defs>
+        <path id="ring-path" d="M200,200 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/>
+      </defs>
+      <circle cx="200" cy="200" r="182" class="ring-thin"/>
+      <circle cx="200" cy="200" r="168" class="ring-dash"/>
+      <circle cx="200" cy="200" r="120" class="ring-thin"/>
+      <circle cx="200" cy="200" r="64" class="ring-thick"/>
+      <g class="ring-spin">
+        <text class="ring-text"><textPath href="#ring-path">PHISHING · RANSOMWARE · MALWARE · SOCIAL ENGINEERING · DATA PRIVACY · PASSWORDS ·</textPath></text>
+      </g>
+      <text x="200" y="196" class="ring-big" text-anchor="middle">06</text>
+      <text x="200" y="226" class="ring-small" text-anchor="middle">THREAT TOPICS</text>
+    </svg>
+  </div>
 </section>
+
+<ol class="steps" aria-label="How the site works">
+  <li><a href="resources.php"><span class="step-num" aria-hidden="true">01</span><span class="step-label">Learn about a threat</span></a></li>
+  <li><a href="checklists.php"><span class="step-num" aria-hidden="true">02</span><span class="step-label">Complete a checklist</span></a></li>
+  <li><a href="quiz.php"><span class="step-num" aria-hidden="true">03</span><span class="step-label">Test yourself</span></a></li>
+</ol>
 
 <section aria-labelledby="topics-heading">
   <div class="section-head">
@@ -35,7 +57,7 @@ $topics = get_topics();
   <ul class="card-grid" role="list">
     <?php foreach ($topics as $topic): ?>
     <li class="card topic-card">
-      <span class="topic-icon" aria-hidden="true"><?= e($topic['icon']) ?></span>
+      <span class="topic-code" aria-hidden="true"><?= e($topic['code']) ?></span>
       <h3><a class="stretched-link" href="resources.php?topic=<?= e($topic['slug']) ?>"><?= e($topic['name']) ?></a></h3>
       <p><?= e($topic['summary']) ?></p>
     </li>

@@ -15,7 +15,7 @@ require __DIR__ . '/includes/header.php';
   <ul class="card-grid quiz-picker" role="list">
     <?php foreach ($quizzes as $quiz): $topic = topic_by_slug($quiz['topic']); ?>
     <li class="card quiz-card">
-      <span class="tag"><?= e($topic['icon'] . ' ' . $topic['name']) ?></span>
+      <span class="tag"><span class="tag-code"><?= e($topic['code']) ?></span><?= e($topic['name']) ?></span>
       <h3 class="card-title"><?= e($quiz['title']) ?></h3>
       <p><?= count($quiz['questions']) ?> questions · <span data-best-score="<?= e($quiz['id']) ?>">Not taken yet</span></p>
       <button class="btn btn-primary" type="button" data-start-quiz="<?= e($quiz['id']) ?>">Start quiz</button>
