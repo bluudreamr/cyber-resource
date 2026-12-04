@@ -26,22 +26,25 @@ $topics = get_topics();
   </div>
 
   <div class="hero-ring bracketed bracketed-key" aria-hidden="true">
-    <svg viewBox="0 0 400 400" role="presentation">
-      <defs>
-        <path id="ring-path" d="M200,200 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/>
-      </defs>
-      <path class="ring-scan" d="M200 0 V44 M200 356 V400 M0 200 H44 M356 200 H400"/>
-      <circle cx="200" cy="200" r="94" class="ring-scan"/>
-      <circle cx="200" cy="200" r="182" class="ring-thin"/>
-      <circle cx="200" cy="200" r="168" class="ring-dash"/>
-      <circle cx="200" cy="200" r="120" class="ring-thin"/>
-      <circle cx="200" cy="200" r="64" class="ring-thick"/>
-      <g class="ring-spin">
+    <div class="ring-stack">
+      <svg viewBox="0 0 400 400" role="presentation" focusable="false">
+        <path class="ring-scan" d="M200 0 V44 M200 356 V400 M0 200 H44 M356 200 H400"/>
+        <circle cx="200" cy="200" r="94" class="ring-scan"/>
+        <circle cx="200" cy="200" r="182" class="ring-thin"/>
+        <circle cx="200" cy="200" r="168" class="ring-dash"/>
+        <circle cx="200" cy="200" r="120" class="ring-thin"/>
+        <circle cx="200" cy="200" r="64" class="ring-thick"/>
+        <text x="200" y="196" class="ring-big" text-anchor="middle">06</text>
+        <text x="200" y="226" class="ring-small" text-anchor="middle">THREAT TOPICS</text>
+      </svg>
+      <!-- Separate SVG so the browser can spin it on the GPU without repainting. -->
+      <svg class="ring-spin" viewBox="0 0 400 400" role="presentation" focusable="false">
+        <defs>
+          <path id="ring-path" d="M200,200 m-150,0 a150,150 0 1,1 300,0 a150,150 0 1,1 -300,0"/>
+        </defs>
         <text class="ring-text"><textPath href="#ring-path">PHISHING · RANSOMWARE · MALWARE · SOCIAL ENGINEERING · DATA PRIVACY · PASSWORDS ·</textPath></text>
-      </g>
-      <text x="200" y="196" class="ring-big" text-anchor="middle">06</text>
-      <text x="200" y="226" class="ring-small" text-anchor="middle">THREAT TOPICS</text>
-    </svg>
+      </svg>
+    </div>
   </div>
 </section>
 

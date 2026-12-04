@@ -107,32 +107,20 @@ main h2:not(.stair):not(.visually-hidden):not(.card-title)::before,
   opacity: .34;
 }
 
-/* Drifting pale-blue "ink" behind everything: three soft blobs moving very slowly. */
+/* Static background behind the particle tracks: film grain, a fine measuring
+   grid and three soft pale-blue "ink" clouds, all in ONE fixed layer that is
+   painted once (no animation, so scrolling never repaints it). */
 body::before {
-  content: ""; position: fixed; inset: -25vmax; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(38vmax 30vmax at 22% 28%, rgba(191, 224, 245, .75), transparent 70%),
-    radial-gradient(34vmax 34vmax at 78% 66%, rgba(142, 197, 234, .45), transparent 70%),
-    radial-gradient(26vmax 22vmax at 55% 18%, rgba(212, 237, 228, .55), transparent 70%);
-  animation: ink-drift 70s ease-in-out infinite alternate;
-}
-@keyframes ink-drift {
-  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
-  50%  { transform: translate3d(4vmax, -3vmax, 0) rotate(8deg); }
-  100% { transform: translate3d(-3vmax, 3vmax, 0) rotate(-6deg); }
-}
-
-/* Fine measuring grid + film grain on top of the tracks (under the content). */
-body::after {
   content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.06 0 0 0 0 0.1 0 0 0 0 0.14 0 0 0 .26 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    linear-gradient(rgba(15, 26, 36, .07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 26, 36, .07) 1px, transparent 1px),
-    linear-gradient(rgba(15, 26, 36, .035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 26, 36, .035) 1px, transparent 1px);
-  background-size: 160px 160px, 120px 120px, 120px 120px, 24px 24px, 24px 24px;
-  opacity: .5;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.06 0 0 0 0 0.1 0 0 0 0 0.14 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 160px 160px,
+    linear-gradient(rgba(15, 26, 36, .035) 1px, transparent 1px) 0 0 / 120px 120px,
+    linear-gradient(90deg, rgba(15, 26, 36, .035) 1px, transparent 1px) 0 0 / 120px 120px,
+    linear-gradient(rgba(15, 26, 36, .018) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(15, 26, 36, .018) 1px, transparent 1px) 0 0 / 24px 24px,
+    radial-gradient(60vw 45vh at 18% 22%, rgba(191, 224, 245, .75), transparent 70%),
+    radial-gradient(55vw 55vh at 85% 75%, rgba(142, 197, 234, .42), transparent 70%),
+    radial-gradient(40vw 30vh at 55% 8%, rgba(212, 237, 228, .5), transparent 70%);
 }
 
 .site-header, .page-context, main, .site-footer { position: relative; z-index: 1; }
@@ -273,19 +261,28 @@ main { padding-top: 2rem; padding-bottom: 3.5rem; }
 main:focus { outline: none; box-shadow: none; }
 main > section, main > .two-col, main > aside, main > .card-grid, main > form, main > div, main > ol, main > nav, main > p { margin-bottom: 2rem; }
 
-/* Panels with a cut corner (the notch is drawn by ::after) */
+/* Panels with a cut top-right corner.
+   The card is clipped to the cut shape, and ::after draws the border as one
+   frame: the same outline minus an inner outline inset by --bw. The inner
+   diagonal sits --bw * 0.4142 (= tan 22.5deg) further in, so the slanted edge
+   is exactly as thick as the straight edges and meets them cleanly. */
 .card {
+  --bw: 2px;
   position: relative;
   background: var(--card);
-  border: 2px solid var(--ink);
-  padding: 1.25rem 1.25rem 1.1rem;
+  padding: calc(1.25rem + var(--bw)) calc(1.25rem + var(--bw)) calc(1.1rem + var(--bw));
   clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, 0 100%);
 }
 .card::after {
-  content: ""; position: absolute; top: 0; right: 0;
-  width: var(--notch); height: var(--notch);
-  background: linear-gradient(225deg, transparent calc(50% - 1.5px), var(--ink) calc(50% - 1.5px) calc(50% + 1px), transparent calc(50% + 1px));
-  pointer-events: none;
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--ink);
+  clip-path: polygon(evenodd,
+    0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, 0 100%, 0 0,
+    var(--bw) var(--bw), var(--bw) calc(100% - var(--bw)),
+    calc(100% - var(--bw)) calc(100% - var(--bw)),
+    calc(100% - var(--bw)) calc(var(--notch) + var(--bw) * .4142),
+    calc(100% - var(--notch) - var(--bw) * .4142) var(--bw),
+    var(--bw) var(--bw));
 }
 .card-accent { background: var(--key); }
 .card-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; grid-template-columns: 1fr; }
@@ -334,14 +331,16 @@ main > section, main > .two-col, main > aside, main > .card-grid, main > form, m
 .hero-copy p { max-width: 52ch; font-size: 1.1rem; }
 
 .hero-ring { display: none; }
-.hero-ring svg { width: 100%; max-width: 380px; display: block; margin: 0 auto; overflow: visible; }
+.ring-stack { position: relative; max-width: 380px; margin: 0 auto; }
+.ring-stack svg { width: 100%; height: auto; display: block; overflow: visible; }
+.ring-stack .ring-spin { position: absolute; inset: 0; height: 100%; }
 .ring-thin { fill: none; stroke: var(--ink); stroke-width: 1; }
 .ring-dash { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 2 7; }
 .ring-thick { fill: var(--card); stroke: var(--key-2); stroke-width: 10; stroke-dasharray: 250 152; }
 .ring-text { font-family: var(--mono); font-size: 13.5px; letter-spacing: 3.2px; fill: var(--ink); }
 .ring-big { font-family: var(--display); font-size: 70px; fill: var(--ink); }
 .ring-small { font-family: var(--mono); font-size: 11px; letter-spacing: 2px; fill: var(--key-ink); font-weight: 600; }
-.ring-spin { transform-box: view-box; transform-origin: 200px 200px; animation: ring-spin 90s linear infinite; }
+.ring-spin { animation: ring-spin 90s linear infinite; }
 @keyframes ring-spin { to { transform: rotate(360deg); } }
 
 .steps { list-style: none; padding: 0; display: grid; gap: .7rem; grid-template-columns: 1fr; }
@@ -396,7 +395,6 @@ main > section, main > .two-col, main > aside, main > .card-grid, main > form, m
   --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%;
   transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
   transition: transform .25s ease, background-color .15s ease;
-  will-change: transform;
 }
 .tilt.is-tilting { transition: transform .08s linear; }
 .tilt.is-tilting { background-image: radial-gradient(circle at var(--mx) var(--my), rgba(191, 224, 245, .75), transparent 55%); }
@@ -526,7 +524,7 @@ input[type="checkbox"], input[type="radio"] { width: 22px; height: 22px; accent-
 
 /* ---------- Dashboard ---------- */
 .stat-row { display: grid; gap: .8rem; grid-template-columns: repeat(3, 1fr); }
-.stat { text-align: left; padding: .9rem 1rem; border-top: 8px solid var(--key-2); }
+.stat { text-align: left; padding: calc(.9rem + 10px) 1rem .9rem; box-shadow: inset 0 10px 0 var(--key-2); }
 .stat-value { display: block; font-family: var(--display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; color: var(--ink); }
 .stat-label { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .saved-list, .result-list, .progress-list { list-style: none; margin: 0; padding: 0; }

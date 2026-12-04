@@ -9,3 +9,13 @@
 <FilesMatch "^\.">
   Require all denied
 </FilesMatch>
+
+# Caching. Pages are built per request (PHP sends no-store), but the files in
+# assets/ are requested with a ?v=<modified time> stamp (see asset() in
+# includes/functions.php), so browsers can safely keep them for a year and a
+# deploy that changes a file automatically changes its URL.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|svg|png|jpe?g|webp|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

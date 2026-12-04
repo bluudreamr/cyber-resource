@@ -66,18 +66,31 @@
   if (canTilt) {
     var MAX_DEG = 3;
     document.querySelectorAll('.card-grid > .card').forEach(function (card) {
+      var box = null, px = 0, py = 0, queued = false;
       card.classList.add('tilt');
-      card.addEventListener('pointermove', function (event) {
-        var box = card.getBoundingClientRect();
-        var x = (event.clientX - box.left) / box.width;   // 0..1
-        var y = (event.clientY - box.top) / box.height;
+      // Measure once per hover (not on every mouse move) and apply at most
+      // once per animation frame.
+      card.addEventListener('pointerenter', function () {
+        box = card.getBoundingClientRect();
         card.classList.add('is-tilting');
-        card.style.setProperty('--ry', ((x - 0.5) * 2 * MAX_DEG).toFixed(2) + 'deg');
-        card.style.setProperty('--rx', ((0.5 - y) * 2 * MAX_DEG).toFixed(2) + 'deg');
-        card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
-        card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
       });
+      card.addEventListener('pointermove', function (event) {
+        if (!box) return;
+        px = (event.clientX - box.left) / box.width;   // 0..1
+        py = (event.clientY - box.top) / box.height;
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(function () {
+          queued = false;
+          if (!box) return;
+          card.style.setProperty('--ry', ((px - 0.5) * 2 * MAX_DEG).toFixed(2) + 'deg');
+          card.style.setProperty('--rx', ((0.5 - py) * 2 * MAX_DEG).toFixed(2) + 'deg');
+          card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+          card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+        });
+      }, { passive: true });
       card.addEventListener('pointerleave', function () {
+        box = null;
         card.classList.remove('is-tilting');
         card.style.setProperty('--rx', '0deg');
         card.style.setProperty('--ry', '0deg');

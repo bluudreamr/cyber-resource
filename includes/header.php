@@ -37,17 +37,18 @@ $searchValue = isset($_GET['q']) && is_string($_GET['q']) ? $_GET['q'] : '';
   <title><?= e($pageTitle === SITE_NAME ? SITE_NAME : $pageTitle . ' | ' . SITE_NAME) ?></title>
   <meta name="description" content="<?= e(SITE_TAGLINE) ?>">
   <meta name="theme-color" content="#0f1a24">
-  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="<?= e(asset('img/logo.svg')) ?>" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="<?= e(asset('css/style.css')) ?>">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="assets/js/chamber.js" defer></script>
-  <script src="assets/js/api.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
+  <script src="<?= e(asset('js/chamber.js')) ?>" defer></script>
+  <script src="<?= e(asset('js/api.js')) ?>" defer></script>
+  <script src="<?= e(asset('js/main.js')) ?>" defer></script>
   <?php foreach ($pageScripts as $script): ?>
-  <script src="assets/js/<?= e($script) ?>" defer></script>
+  <script src="<?= e(asset('js/' . $script)) ?>" defer></script>
   <?php endforeach; ?>
 </head>
 <body class="page-<?= e($pageKey) ?>">
@@ -57,7 +58,7 @@ $searchValue = isset($_GET['q']) && is_string($_GET['q']) ? $_GET['q'] : '';
 <header class="site-header">
   <div class="container header-row">
     <a class="brand" href="index.php">
-      <img src="assets/img/logo.svg" alt="" width="40" height="40">
+      <img src="<?= e(asset('img/logo.svg')) ?>" alt="" width="40" height="40" decoding="async">
       <span>
         <span class="brand-name"><?= e(SITE_NAME) ?></span>
         <span class="brand-tagline"><?= e(SITE_TAGLINE) ?></span>

@@ -6,8 +6,10 @@
  * energy in a magnetic field, beam particles cross in near-straight lines,
  * and collisions throw several tracks out of one point.
  *
- * Kept deliberately quiet: only a few tracks at a time, low contrast
- * (see .chamber in style.css), ~30 fps, paused when the tab is hidden,
+ * Kept deliberately quiet and cheap: only a few tracks at a time, low
+ * contrast (see .chamber in style.css), ~30 fps, drawn at 1x pixel density
+ * (it is a faint background, so retina sharpness is not worth 4x the pixels),
+ * no redraw on frames where nothing changed, paused when the tab is hidden,
  * and a single still frame for people who prefer reduced motion.
  */
 (function () {
@@ -31,7 +33,7 @@
   function maxTracks() { return width < 700 ? 3 : 6; }
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = 1;
     width = window.innerWidth;
     height = window.innerHeight;
     canvas.width = Math.round(width * dpr);
@@ -144,20 +146,24 @@
     if (now - lastFrame < 33) return; // ~30 fps is plenty for slow drift
     lastFrame = now;
 
+    var changed = false;
     if (now >= nextSpawn && tracks.length < maxTracks()) {
       spawn();
       nextSpawn = now + rand(900, 2600);
+      changed = true;
     }
 
-    ctx.clearRect(0, 0, width, height);
+    // Update first; only repaint if a track grew, faded or disappeared.
     tracks = tracks.filter(function (t) {
-      if (t.state === 'grow') t.advance(t.kind === 'beam' ? 6 : 5);
+      if (t.state === 'grow') { t.advance(t.kind === 'beam' ? 6 : 5); changed = true; }
       else if (t.state === 'hold' && now - t.heldAt > t.hold) t.state = 'fade';
-      else if (t.state === 'fade') t.alpha -= 0.012;
-      if (t.alpha <= 0) return false;
-      t.draw();
-      return true;
+      else if (t.state === 'fade') { t.alpha -= 0.012; changed = true; }
+      return t.alpha > 0;
     });
+    if (!changed) return;
+
+    ctx.clearRect(0, 0, width, height);
+    tracks.forEach(function (t) { t.draw(); });
     ctx.globalAlpha = 1;
   }
 

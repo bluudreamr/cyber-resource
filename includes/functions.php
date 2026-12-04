@@ -66,3 +66,16 @@ function current_user_name(): ?string
 {
     return $_SESSION['user_name'] ?? null;
 }
+
+/**
+ * URL for a file in assets/ with a version stamp, e.g. asset('css/style.css')
+ * → "assets/css/style.css?v=1733350000". The stamp is the file's modified
+ * time, so browsers can cache assets for a year (see .htaccess) and still
+ * fetch the new copy as soon as a deploy changes the file.
+ */
+function asset(string $path): string
+{
+    $file = __DIR__ . '/../assets/' . $path;
+    $version = is_file($file) ? filemtime($file) : 0;
+    return 'assets/' . $path . '?v=' . $version;
+}
