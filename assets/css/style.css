@@ -60,7 +60,7 @@ h2 { font-size: 1.6rem; }
 h3 { font-size: 1.25rem; }
 
 /* Square red bullet before section headings */
-main h2:not(.stair):not(.visually-hidden)::before,
+main h2:not(.stair):not(.visually-hidden):not(.card-title)::before,
 .site-footer h2::before {
   content: "";
   display: inline-block;
@@ -78,6 +78,8 @@ main h2:not(.stair):not(.visually-hidden)::before,
 
 .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 16px; }
 .mono { font-family: var(--mono); }
+
+[hidden] { display: none !important; }
 
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -98,6 +100,7 @@ main h2:not(.stair):not(.visually-hidden)::before,
   opacity: .30;
 }
 .site-header, .page-context, main, .site-footer { position: relative; z-index: 1; }
+.site-header { z-index: 50; } /* keeps the full-screen mobile menu above the page */
 
 /* ---------- Buttons: slanted parallelograms ---------- */
 .btn {
@@ -139,7 +142,7 @@ main h2:not(.stair):not(.visually-hidden)::before,
   font-family: var(--display); font-size: 1.55rem; text-transform: uppercase; letter-spacing: .02em; line-height: 1;
   transform: skewX(var(--slant));
 }
-.brand-tagline { display: block; font-family: var(--mono); font-size: .7rem; color: #b8b5ad; margin-top: .25rem; text-transform: uppercase; letter-spacing: .04em; }
+.brand-tagline { display: none; font-family: var(--mono); font-size: .7rem; color: #b8b5ad; margin-top: .25rem; text-transform: uppercase; letter-spacing: .04em; }
 
 .nav-toggle {
   display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: 0 1rem;
@@ -223,6 +226,8 @@ main h2:not(.stair):not(.visually-hidden)::before,
 .page-intro { color: var(--ink-2); max-width: 62ch; margin: .6rem 0 0; }
 
 .site-search { display: flex; gap: .7rem; width: 100%; align-items: stretch; }
+.page-resources .site-search { display: none; } /* the library has its own search */
+.page-home .page-title { font-size: clamp(1.5rem, 3.6vw, 2.3rem); }
 .site-search input { flex: 1; min-width: 0; }
 
 /* ---------- Main layout ---------- */
@@ -255,7 +260,7 @@ main > section, main > .two-col, main > aside, main > .card-grid, main > form, m
 
 /* Label bar: black slanted strip with a red number square */
 .tag {
-  display: inline-flex; align-items: stretch;
+  display: inline-flex; align-items: center;
   font-family: var(--mono); font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
   color: #fff; background: var(--ink);
   transform: skewX(var(--slant));
@@ -263,7 +268,7 @@ main > section, main > .two-col, main > aside, main > .card-grid, main > form, m
 }
 .tag > * , .tag { line-height: 1; }
 .tag { padding: 0 .65rem 0 0; }
-.tag .tag-code { display: inline-grid; place-items: center; padding: .32rem .45rem; margin-right: .55rem; background: var(--red); }
+.tag .tag-code { align-self: stretch; display: inline-grid; place-items: center; padding: .32rem .45rem; margin-right: .55rem; background: var(--red); }
 .tag:not(:has(.tag-code)) { padding: .32rem .65rem; }
 
 /* Whole card clickable while keeping one real link */
@@ -391,13 +396,13 @@ input[type="checkbox"], input[type="radio"] { width: 22px; height: 22px; accent-
 /* ---------- Checklists ---------- */
 .jump-links { display: flex; flex-wrap: wrap; gap: .55rem; }
 .jump-links a {
-  display: inline-flex; align-items: stretch; text-decoration: none;
+  display: inline-flex; align-items: center; text-decoration: none;
   font-family: var(--mono); font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
   color: var(--ink); background: var(--card); border: 2px solid var(--ink);
   transform: skewX(var(--slant)); margin-left: 4px;
 }
 .jump-links a { padding-right: .6rem; }
-.jump-links .tag-code { display: inline-grid; place-items: center; padding: .3rem .45rem; margin-right: .5rem; background: var(--ink); color: #fff; }
+.jump-links .tag-code { align-self: stretch; display: inline-grid; place-items: center; padding: .3rem .45rem; margin-right: .5rem; background: var(--ink); color: #fff; }
 .jump-links a:hover { background: var(--ink); color: #fff; }
 .jump-links a:hover .tag-code { background: var(--red); }
 .checklist-items { list-style: none; padding: 0; margin: 0 0 .75rem; }
@@ -430,7 +435,8 @@ input[type="checkbox"], input[type="radio"] { width: 22px; height: 22px; accent-
 .question.is-wrong { background: var(--wrong-bg); border-color: var(--red-text); }
 .question.is-correct legend { background: var(--mint-ink); }
 .question.is-wrong legend { background: var(--red-text); }
-.question .choice.is-answer { font-weight: 700; box-shadow: inset 4px 0 0 var(--mint-ink); }
+.question .choice.is-answer { box-shadow: inset 4px 0 0 var(--mint-ink); }
+.question .choice.is-answer label { font-weight: 700; }
 .feedback { margin: .6rem 0 0; font-size: .95rem; }
 .quiz-result { margin-top: 1rem; padding: 1.1rem 1.25rem; background: var(--ink); color: #fff; }
 .quiz-result a { color: #fff; }
@@ -473,6 +479,7 @@ input[type="checkbox"], input[type="radio"] { width: 22px; height: 22px; accent-
    Tablet (≥ 640px)
    ========================================================================== */
 @media (min-width: 640px) {
+  .brand-tagline { display: block; }
   .card-grid { grid-template-columns: repeat(2, 1fr); }
   .form-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid { grid-template-columns: repeat(3, 1fr); }
