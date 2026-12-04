@@ -35,7 +35,7 @@ $visibleCount = count(array_filter($resources, fn($r) => resource_matches($r, $q
 require __DIR__ . '/includes/header.php';
 ?>
 
-<form class="filter-bar" action="resources.php" method="get" data-resource-filter>
+<form class="filter-bar bracketed" action="resources.php" method="get" data-resource-filter>
   <div class="field">
     <label for="resource-search">Search the library</label>
     <input id="resource-search" type="search" name="q" value="<?= e($query) ?>" placeholder="e.g. password, text message, backup">

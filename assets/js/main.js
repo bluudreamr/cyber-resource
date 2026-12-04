@@ -1,5 +1,5 @@
 /**
- * Site-wide behavior: mobile navigation, bookmark buttons, footer year.
+ * Site-wide behavior: mobile navigation, bookmark buttons, card tilt, footer year.
  */
 (function () {
   'use strict';
@@ -53,6 +53,35 @@
       var btn = event.target.closest('[data-bookmark]');
       if (!btn) return;
       window.CRApi.toggleBookmark(btn.dataset.bookmark).then(paintBookmarks);
+    });
+  }
+
+  // ---- Card tilt ---------------------------------------------------------
+  // Cards in a grid lean a few degrees toward the pointer, with a soft sheen
+  // under it (see .tilt in style.css). Mouse/trackpad only, and never for
+  // people who ask for reduced motion.
+  var canTilt = window.matchMedia &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (canTilt) {
+    var MAX_DEG = 3;
+    document.querySelectorAll('.card-grid > .card').forEach(function (card) {
+      card.classList.add('tilt');
+      card.addEventListener('pointermove', function (event) {
+        var box = card.getBoundingClientRect();
+        var x = (event.clientX - box.left) / box.width;   // 0..1
+        var y = (event.clientY - box.top) / box.height;
+        card.classList.add('is-tilting');
+        card.style.setProperty('--ry', ((x - 0.5) * 2 * MAX_DEG).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', ((0.5 - y) * 2 * MAX_DEG).toFixed(2) + 'deg');
+        card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      });
+      card.addEventListener('pointerleave', function () {
+        card.classList.remove('is-tilting');
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
     });
   }
 

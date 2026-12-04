@@ -17,8 +17,8 @@
   if (!canvas || !canvas.getContext) return;
   var ctx = canvas.getContext('2d');
 
-  var INK = '#111111';
-  var ACCENT = '#d9261c';
+  var INK = '#0f1a24';
+  var ACCENT = '#3d86bd';
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var width = 0, height = 0, dpr = 1;
@@ -127,7 +127,7 @@
 
   function spawn() {
     var roll = Math.random();
-    var color = Math.random() < 0.08 ? ACCENT : INK; // a rare red track
+    var color = Math.random() < 0.2 ? ACCENT : INK; // some tracks in the blue key colour
     if (roll < 0.55) {
       tracks.push(new Track(rand(0, width), rand(0, height), rand(0, Math.PI * 2), 'spiral', color));
     } else if (roll < 0.85) {

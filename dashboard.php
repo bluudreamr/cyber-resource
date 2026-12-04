@@ -23,7 +23,7 @@ require __DIR__ . '/includes/header.php';
 </div>
 <?php endif; ?>
 
-<div class="stat-row">
+<div class="stat-row bracketed">
   <div class="card stat"><span class="stat-value" data-stat="saved">0</span><span class="stat-label">Saved resources</span></div>
   <div class="card stat"><span class="stat-value" data-stat="steps">0</span><span class="stat-label">Checklist steps done</span></div>
   <div class="card stat"><span class="stat-value" data-stat="quizzes">0</span><span class="stat-label">Quizzes taken</span></div>

@@ -59,7 +59,7 @@
     actions.appendChild(back);
     form.appendChild(actions);
 
-    var result = el('div', { class: 'quiz-result', role: 'status', hidden: '' });
+    var result = el('div', { class: 'quiz-result bracketed bracketed-key', role: 'status', hidden: '' });
     form.appendChild(result);
 
     form.addEventListener('change', function () {

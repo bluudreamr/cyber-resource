@@ -36,7 +36,7 @@ $searchValue = isset($_GET['q']) && is_string($_GET['q']) ? $_GET['q'] : '';
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($pageTitle === SITE_NAME ? SITE_NAME : $pageTitle . ' | ' . SITE_NAME) ?></title>
   <meta name="description" content="<?= e(SITE_TAGLINE) ?>">
-  <meta name="theme-color" content="#111111">
+  <meta name="theme-color" content="#0f1a24">
   <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
