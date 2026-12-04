@@ -49,7 +49,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <script type="application/json" id="dashboard-data"><?= json_for_script([
-    'resources'  => array_map(fn($r) => ['id' => $r['id'], 'title' => $r['title'], 'topic' => $r['topic'], 'url' => $r['url']], get_resources()),
+    'resources'  => array_map(fn($r) => ['id' => $r['id'], 'title' => $r['title'], 'topic' => $r['topic'], 'url' => $r['url']], get_library_resources()),
     'checklists' => array_map(fn($c) => ['id' => $c['id'], 'title' => $c['title'], 'total' => count($c['items'])], $checklists),
     'quizzes'    => array_map(fn($q) => ['id' => $q['id'], 'title' => $q['title'], 'total' => count($q['questions'])], get_quizzes()),
 ]) ?></script>

@@ -32,7 +32,7 @@ function topic_by_slug(string $slug): ?array
     return null;
 }
 
-function get_resources(): array
+function get_library_resources(): array
 {
     return [
         [

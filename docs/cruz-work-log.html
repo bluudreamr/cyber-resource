@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cruz Martin: Work Log, Friday Dec 4 2026</title>
+<style>
+  @page { size: Letter; margin: 0.8in 0.85in; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #1b2533; }
+  h1 { font-size: 20pt; color: #0b1f3a; margin: 0 0 2pt; }
+  .sub { color: #526070; margin: 0 0 14pt; }
+  h2 { font-size: 13pt; color: #0b1f3a; border-bottom: 2px solid #0f766e; padding-bottom: 3pt; margin: 18pt 0 8pt; page-break-after: avoid; }
+  h3 { font-size: 11pt; color: #0f766e; margin: 12pt 0 4pt; page-break-after: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9.5pt; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th, td { border: 1px solid #cfd8e3; padding: 5pt 7pt; text-align: left; vertical-align: top; }
+  th { background: #e8f3f2; color: #0b1f3a; }
+  .meta td:first-child { width: 28%; font-weight: bold; background: #f5f7fa; }
+  .ok { color: #166534; font-weight: bold; }
+  .todo { color: #9a6700; font-weight: bold; }
+  code { font-family: Menlo, monospace; font-size: 9pt; background: #f1f5f9; padding: 0 3pt; border-radius: 3pt; }
+  ul { margin: 4pt 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 3pt; }
+  .note { background: #e0f2fe; border-left: 4px solid #0369a1; padding: 6pt 10pt; margin: 8pt 0; }
+</style>
+</head>
+<body>
+
+<h1>Cruz Martin: Work Log</h1>
+<p class="sub">Group 5 Final Project, Cyber Resource · Friday, December 4, 2026 · Outline tasks 2 (Finalize the website structure) and 3 (Complete the front end)</p>
+
+<table class="meta">
+  <tr><td>Team member</td><td>Cruz Martin (Front-end development)</td></tr>
+  <tr><td>Project</td><td>Cyber Resource: a responsive PHP/MySQL website that helps students and families recognize, prevent, and test their knowledge of common cyber threats.</td></tr>
+  <tr><td>Repository</td><td><a href="https://github.com/bluudreamr/cyber-resource">https://github.com/bluudreamr/cyber-resource</a></td></tr>
+  <tr><td>Live site</td><td>LIVE_URL</td></tr>
+  <tr><td>Session time</td><td>SESSION_TIME</td></tr>
+  <tr><td>Tools used</td><td>Claude Code (AI coding assistant), Git, GitHub CLI, Render, Google Chrome</td></tr>
+</table>
+
+<h2>1. Summary of Work Completed</h2>
+<p>Today I set up the team's shared development and hosting environment and built the minimum viable product (MVP) of the website's front end. I created a public GitHub repository that every team member can clone and push to, and I connected it to Render so that every change merged into the <code>main</code> branch is automatically rebuilt and published to a free live URL. I then built all seven pages confirmed in the project outline, with a shared layout, responsive navigation, search and filtering, prevention checklists with progress tracking, and scored quizzes. Finally, I wrote a route contract (<code>docs/ROUTES.md</code>) so that Jaden and Abdullah can build the database and back end to match the front end, which will make Saturday's integration faster.</p>
+
+<h2>2. Time Log</h2>
+<table>
+  <tr><th style="width:16%">Time (PST)</th><th>Activity</th><th style="width:14%">Outline task</th></tr>
+  TIME_ROWS
+</table>
+
+<h2>3. Task Assignments and Completion Status</h2>
+<table>
+  <tr><th>Task (from Final Project Outline)</th><th style="width:15%">Owner</th><th style="width:14%">Status</th></tr>
+  <tr><td>Confirm pages: Home, Resource Library, Prevention Checklists, Quiz, About/Contact, Login/Register, User Dashboard / Saved Resources</td><td>Jose &amp; Cruz</td><td class="ok">Complete</td></tr>
+  <tr><td>Semantic page structures and responsive navigation</td><td>Cruz</td><td class="ok">Complete</td></tr>
+  <tr><td>Search and filtering interface</td><td>Cruz</td><td class="ok">Complete</td></tr>
+  <tr><td>Prevention checklists and progress display</td><td>Cruz</td><td class="ok">Complete</td></tr>
+  <tr><td>Quiz interactions and scoring</td><td>Cruz</td><td class="ok">Complete</td></tr>
+  <tr><td>Login, registration, dashboard, and contact interfaces</td><td>Cruz</td><td class="ok">Complete (UI and validation; accounts wait on back end)</td></tr>
+  <tr><td>Website works on mobile, tablet, and desktop</td><td>Cruz</td><td class="ok">Complete</td></tr>
+  <tr><td>GitHub repository and free Render hosting with auto-deploy</td><td>Cruz</td><td class="ok">Complete</td></tr>
+  <tr><td>Jose reviews every page and adds team members as collaborators</td><td>Jose</td><td class="todo">Next</td></tr>
+  <tr><td>Database tables, sample data, SQL export (task 4)</td><td>Jaden &amp; Abdullah</td><td class="todo">Next</td></tr>
+  <tr><td>Back-end routes (task 5)</td><td>Jaden &amp; Abdullah</td><td class="todo">Next</td></tr>
+  <tr><td>Connect forms, search, checklists, and quizzes to routes (task 6, Saturday)</td><td>Cruz</td><td class="todo">Saturday</td></tr>
+</table>
+
+<h2>4. System and Interface Design</h2>
+<h3>Page structure</h3>
+<p>Every page uses the same layout from the Group 5 Project Design: a header with the logo, site title, and tagline; the primary navigation; a page-context bar with the page title, a breadcrumb trail, and a search field; the main content; supporting content such as related links and calls to action; and a footer with contact information, the privacy notice, the accessibility statement, and references. The header and footer are shared PHP includes, so a change to the navigation only has to be made once.</p>
+<table>
+  <tr><th style="width:24%">Page</th><th style="width:18%">File</th><th>Features</th></tr>
+  <tr><td>Home</td><td><code>index.php</code></td><td>Introduction, "Learn it, Do it, Prove it" steps, six topic cards that link to filtered library views, quick tips, and account call to action.</td></tr>
+  <tr><td>Resource Library</td><td><code>resources.php</code></td><td>Thirteen short explainers, each linked to a trusted source (CISA, FTC, FBI IC3). Live keyword search, topic filter chips, "saved only" toggle, bookmark buttons, expandable "Read more" sections, and a live result count. Filtering also works on the server, so it still works without JavaScript and filtered views can be shared by URL.</td></tr>
+  <tr><td>Prevention Checklists</td><td><code>checklists.php</code></td><td>Six checklists (one per topic) with checkboxes, per-checklist progress bars, an overall progress bar, jump links, and a reset button. Progress is saved.</td></tr>
+  <tr><td>Quizzes</td><td><code>quiz.php</code></td><td>Three five-question quizzes. Requires every question to be answered, scores the quiz, highlights correct answers, explains every answer, links back to the topic, allows retakes, and records the best score.</td></tr>
+  <tr><td>About / Contact</td><td><code>about.php</code></td><td>Mission, team, contact form with client- and server-side validation and CSRF protection, privacy notice, and accessibility statement.</td></tr>
+  <tr><td>Log in / Register</td><td><code>login.php</code>, <code>register.php</code></td><td>Accessible forms with validation (valid email, 12-character minimum password, matching confirmation) and CSRF tokens. Clearly marked where the back end will plug in.</td></tr>
+  <tr><td>Dashboard</td><td><code>dashboard.php</code></td><td>Counts plus lists of saved resources (with remove buttons), quiz results, and checklist progress.</td></tr>
+</table>
+
+<h3>Front-end component structure</h3>
+<ul>
+  <li><code>includes/config.php</code> starts a secure session (HttpOnly, SameSite cookies) and provides <code>db()</code>, a PDO connection to MySQL that reads its credentials from environment variables so no password is ever committed.</li>
+  <li><code>includes/functions.php</code> holds shared helpers: <code>e()</code> for HTML escaping, CSRF token functions, and flash messages.</li>
+  <li><code>includes/data.php</code> holds sample content with the same fields the MySQL tables will have. The back-end team can replace each function's body with a query and no page needs to change.</li>
+  <li><code>assets/js/api.js</code> (<code>CRApi</code>) is the single place where user data (bookmarks, checklist progress, quiz scores) is saved and loaded. It currently uses the browser's localStorage. On Saturday each function will be swapped for a <code>fetch()</code> call to the matching route.</li>
+  <li>Page scripts: <code>main.js</code> (mobile menu, bookmarks), <code>resources.js</code>, <code>checklists.js</code>, <code>quiz.js</code>, <code>dashboard.js</code>, <code>forms.js</code>.</li>
+  <li><code>assets/css/style.css</code> is a mobile-first stylesheet with color variables and breakpoints at 640px (tablet) and 960px (desktop).</li>
+</ul>
+
+<h3>Technology stack and hosting</h3>
+<ul>
+  <li><strong>Front end:</strong> PHP 8.3 templates, HTML5, CSS3, vanilla JavaScript (no frameworks to install).</li>
+  <li><strong>Back end and database (team):</strong> PHP with PDO prepared statements and MySQL.</li>
+  <li><strong>Version control:</strong> Git and GitHub. Team members work on branches and open pull requests, and Jose merges them into <code>main</code>.</li>
+  <li><strong>Hosting:</strong> Render free web service, built from the repository's <code>Dockerfile</code> (PHP 8.3 + Apache with the MySQL drivers) and <code>render.yaml</code> Blueprint. Each push to <code>main</code> redeploys automatically.</li>
+</ul>
+
+<h3>Accessibility and security built in</h3>
+<ul>
+  <li>Skip link, semantic landmarks and headings, labeled form fields, <code>aria-current</code> on the active page, <code>aria-expanded</code> on the menu button, accessible progress bars, visible focus outlines, 44px minimum touch targets, high-contrast colors, and a reduced-motion setting.</li>
+  <li>All output is escaped with <code>e()</code>, forms use CSRF tokens and server-side validation, the <code>includes/</code> folder and hidden files are blocked from direct access, the database folder is never deployed, and security headers (nosniff, frame options, referrer policy) are sent on every response.</li>
+</ul>
+
+<h2>5. Issues, Challenges, and Resolutions</h2>
+<table>
+  <tr><th style="width:32%">Issue</th><th>Resolution</th></tr>
+  ISSUE_ROWS
+</table>
+
+<h2>6. Testing and Debugging Record</h2>
+<table>
+  <tr><th style="width:34%">Test</th><th>Result</th><th style="width:12%">Status</th></tr>
+  TEST_ROWS
+</table>
+
+<h2>7. Hand-off to the Team</h2>
+<ul>
+  <li><strong>Jose:</strong> add Jaden and Abdullah (and yourself, if needed) as collaborators on the GitHub repository, review each page on the live site, and merge pull requests into <code>main</code>.</li>
+  <li><strong>Jaden and Abdullah:</strong> build the tables listed in <code>database/README.md</code> and the routes in <code>docs/ROUTES.md</code>. Render's free plan does not include MySQL, so use XAMPP/MAMP locally and a free cloud MySQL host (Aiven or TiDB Cloud) for the live site, entered in Render's Environment settings.</li>
+  <li><strong>Cruz (Saturday):</strong> swap each <code>CRApi</code> function for a <code>fetch()</code> to the finished routes, connect login/register/contact forms, and test navigation, search, quizzes, checklists, accessibility, and responsive layouts.</li>
+</ul>
+
+<h2>8. Lessons Learned So Far</h2>
+<p>Agreeing on the data shapes and route names before the back end is written lets the front end and back end be built in parallel without blocking each other. Keeping every read and write of user data in one small JavaScript module (<code>CRApi</code>) means the switch from browser storage to the real database is limited to one file. Setting up automatic deployment on the first day means every team member can see their changes live, which should make integration and testing problems visible early instead of the night before the deadline. Finally, verifying every source link in a real browser mattered: a script reported the FTC pages as broken because the site blocks automated requests, but the pages were fine and two of them only needed their newer addresses.</p>
+
+</body>
+</html>

@@ -7,7 +7,7 @@ $pageIntro   = 'Search or filter short explainers about common cyber threats. Ea
 $pageScripts = ['resources.js'];
 
 $topics    = get_topics();
-$resources = get_resources();
+$resources = get_library_resources();
 
 // Server-side filtering keeps search working even without JavaScript.
 $query       = isset($_GET['q']) && is_string($_GET['q']) ? trim($_GET['q']) : '';

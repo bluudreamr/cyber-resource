@@ -6,8 +6,8 @@ Cyber Resource is a responsive PHP/MySQL website that explains common cyber thre
 (phishing, ransomware, malware, social engineering, data privacy, passwords), gives
 step-by-step prevention checklists, and lets visitors test themselves with quizzes.
 
-- **Live site:** LIVE_URL_PLACEHOLDER
-- **Repository:** REPO_URL_PLACEHOLDER
+- **Live site:** https://cyber-resource.onrender.com
+- **Repository:** https://github.com/bluudreamr/cyber-resource
 
 | Team member | Role |
 |---|---|
@@ -59,7 +59,7 @@ cyber-resource/
 
 - Every page starts with `require_once 'includes/config.php'`, sets `$pageTitle`/`$pageKey`,
   then includes `header.php` and `footer.php`. Add a new page by copying `about.php`.
-- **Sample content** comes from functions in `includes/data.php` (`get_resources()`, etc.).
+- **Sample content** comes from functions in `includes/data.php` (`get_library_resources()`, etc.).
   The back end replaces each function body with a MySQL query; pages don't change.
 - **User data** (bookmarks, checklist ticks, quiz scores) goes through `CRApi` in
   `assets/js/api.js`. Today it uses the browser's localStorage; Saturday's integration swaps
@@ -72,7 +72,7 @@ You need PHP 8.1+ (comes with XAMPP/MAMP, or `brew install php` on Mac).
 **Option A: PHP's built-in server (quickest)**
 
 ```bash
-git clone REPO_URL_PLACEHOLDER
+git clone https://github.com/bluudreamr/cyber-resource
 cd cyber-resource
 php -S localhost:8000
 ```
@@ -93,13 +93,13 @@ The site is hosted on Render as a free Docker web service linked to this repo.
 Free services sleep after ~15 minutes with no visitors, so the first page load after
 a break can take ~30–60 seconds.
 
-To set it up from scratch: Render dashboard → **New → Blueprint** → pick this repo →
-Apply. Render reads `render.yaml` and `Dockerfile` automatically.
+To set it up from scratch: Render dashboard → **New → Web Service** → pick this repo → choose the **Free** instance type →
+Deploy. Render detects the `Dockerfile` automatically (`render.yaml` documents the same settings as a Blueprint).
 
 ## Team workflow (GitHub)
 
 1. Accept the collaborator invite from GitHub, then clone:
-   `git clone REPO_URL_PLACEHOLDER`
+   `git clone https://github.com/bluudreamr/cyber-resource`
 2. Make a branch for your work: `git checkout -b jaden/database`
 3. Commit and push: `git add . && git commit -m "Add users table" && git push -u origin jaden/database`
 4. Open a Pull Request on GitHub. Jose reviews and merges it into `main`, which deploys it.
