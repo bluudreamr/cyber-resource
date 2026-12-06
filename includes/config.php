@@ -33,8 +33,8 @@ function env_value(string $key, ?string $default = null): ?string
 /**
  * Shared PDO connection to MySQL, or null while no database is configured.
  * Back-end team: use prepared statements only, e.g.
- *   $stmt = db()->prepare('SELECT * FROM resources WHERE topic_id = ?');
- *   $stmt->execute([$topicId]);
+ *   $stmt = db()->prepare('SELECT * FROM resources WHERE topic = ?');
+ *   $stmt->execute([$topicSlug]);
  */
 function db(): ?PDO
 {
@@ -44,7 +44,7 @@ function db(): ?PDO
     }
     $host = env_value('DB_HOST');
     if ($host === null) {
-        return null; // front end falls back to the sample data in includes/data.php
+        return null; // front end falls back to the sample catalog
     }
     $dsn = sprintf(
         'mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4',
@@ -62,3 +62,4 @@ function db(): ?PDO
 
 require_once __DIR__ . '/functions.php';
 require_once __DIR__ . '/data.php';
+require_once __DIR__ . '/account_data.php';
