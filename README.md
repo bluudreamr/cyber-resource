@@ -39,7 +39,7 @@ cyber-resource/
 ├── includes/
 │   ├── config.php      ← session, settings, db() connection (reads env vars)
 │   ├── functions.php   ← e() escaping, CSRF, flash messages
-│   ├── data.php        ← SAMPLE content (swap for DB queries later)
+│   ├── data.php        ← database-backed catalog with bundled demo content
 │   ├── header.php      ← shared header, nav, search, breadcrumbs
 │   └── footer.php      ← shared footer
 ├── assets/
@@ -49,7 +49,7 @@ cyber-resource/
 │   ├── js/resources.js, checklists.js, quiz.js, dashboard.js, forms.js
 │   └── img/logo.svg
 ├── api/                ← back-end routes go here (see docs/ROUTES.md)
-├── database/           ← exported .sql file goes here
+├── database/           ← SQL export, import instructions and verification
 ├── docs/               ← ROUTES.md contract + work logs
 ├── Dockerfile          ← PHP 8.3 + Apache image Render builds
 └── render.yaml         ← Render Blueprint (free web service)
@@ -59,8 +59,7 @@ cyber-resource/
 
 - Every page starts with `require_once 'includes/config.php'`, sets `$pageTitle`/`$pageKey`,
   then includes `header.php` and `footer.php`. Add a new page by copying `about.php`.
-- **Sample content** comes from functions in `includes/data.php` (`get_library_resources()`, etc.).
-  The back end replaces each function body with a MySQL query; pages don't change.
+- **Public content** comes from `includes/data.php`. The pages use MySQL when configured and bundled sample content otherwise. See [database setup](database/README.md) and [testing results](docs/TESTING.md).
 - **User data** (bookmarks, checklist ticks, quiz scores) goes through `CRApi` in
   `assets/js/api.js`. Today it uses the browser's localStorage; Saturday's integration swaps
   each function for a `fetch()` to the routes in [`docs/ROUTES.md`](docs/ROUTES.md).
@@ -79,10 +78,9 @@ php -S localhost:8000
 
 Open http://localhost:8000.
 
-**Option B: XAMPP / MAMP.** Copy the folder into `htdocs/`, start Apache (and MySQL once the
-database exists), then open http://localhost/cyber-resource/.
+**Option B: XAMPP / MAMP.** Copy the folder into `htdocs/`, start Apache (and MySQL for the database-backed catalog), then open http://localhost/cyber-resource/.
 
-**Database settings** (optional until the back end is ready): set `DB_HOST`, `DB_PORT`,
+**Database settings** (optional for the public demo): set `DB_HOST`, `DB_PORT`,
 `DB_NAME`, `DB_USER`, `DB_PASS` as environment variables. See `.env.example` and
 [`database/README.md`](database/README.md). With no database set, the site runs on sample data.
 
